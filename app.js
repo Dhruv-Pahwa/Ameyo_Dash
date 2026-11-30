@@ -417,11 +417,45 @@ function closeTalkDetail() {
   document.getElementById('talkModal').classList.remove('open');
 }
 
+function openStaffedDetail(i) {
+  const a = state.filteredRows[i];
+  if (!a) return;
+  document.getElementById('staffedModalTitle').textContent = a['User Name'] || '—';
+  document.getElementById('staffedModalSub').textContent = (a._tl ? `Team Lead: ${teamLeadName(a._tl)}` : 'Team Lead: —') + (a._type ? ` · ${a._type}` : '');
+
+  const ba = breakAgentFor(a['User ID']);
+  const reasons = ba ? state.breakReasons.filter(r => ba.reasons[r]) : [];
+
+  document.getElementById('staffedModalCards').innerHTML =
+    `<div class="modal-group-label">Staffed duration</div>` +
+    `<div class="card"><span class="card-label">TOTAL STAFFED</span><span class="card-value">${a['Total Staffed Duration'] || '00:00:00'}</span><span class="card-sub">= Ready + Break</span></div>` +
+    `<div class="card"><span class="card-label">READY DURATION</span><span class="card-value">${a['Total Ready Duration'] || '00:00:00'}</span><span class="card-sub">part of staffed</span></div>` +
+    `<div class="card"><span class="card-label">BREAK DURATION</span><span class="card-value">${a['Total Break Duration'] || '00:00:00'}</span><span class="card-sub">part of staffed</span></div>` +
+    `<div class="modal-group-label">Ready duration breakdown</div>` +
+    `<div class="card"><span class="card-label">SERVICE TIME</span><span class="card-value">${a['Total Service Time'] || '00:00:00'}</span><span class="card-sub">= Ready, reserved for calls</span></div>` +
+    `<div class="card"><span class="card-label">IDLE TIME</span><span class="card-value">${a['Total Idle Time'] || '00:00:00'}</span><span class="card-sub">= Ready, not reserved</span></div>` +
+    `<div class="modal-group-label">Service time breakdown</div>` +
+    `<div class="card"><span class="card-label">RING TIME</span><span class="card-value">${a['Total Ring Time'] || '00:00:00'}</span><span class="card-sub">part of service</span></div>` +
+    `<div class="card"><span class="card-label">PREVIEW TIME</span><span class="card-value">${a['Total Preview Time'] || '00:00:00'}</span><span class="card-sub">part of service</span></div>` +
+    `<div class="card"><span class="card-label">TALK TIME</span><span class="card-value">${a['Total Talk Time in Interval'] || '00:00:00'}</span><span class="card-sub">part of service</span></div>` +
+    `<div class="card"><span class="card-label">HOLD TIME</span><span class="card-value">${a['Total Customer Hold Duration'] || '00:00:00'}</span><span class="card-sub">part of service</span></div>` +
+    `<div class="card"><span class="card-label">ACW TIME</span><span class="card-value">${a['Total ACW Duration in Interval'] || '00:00:00'}</span><span class="card-sub">part of service</span></div>` +
+    `<div class="modal-group-label">Break duration breakdown</div>` +
+    `<div class="card"><span class="card-label">TOTAL BREAK</span><span class="card-value">${a['Total Break Duration'] || '00:00:00'}</span><span class="card-sub">${ba ? `${ba.breaks.length} break${ba.breaks.length === 1 ? '' : 's'}` : 'no break session data for this day'}</span></div>` +
+    reasons.map(r => `<div class="card"><span class="card-label">${escapeHTML(r.toUpperCase())}</span><span class="card-value">${secToDur(ba.reasons[r].secs)}</span><span class="card-sub">${ba.reasons[r].count} time${ba.reasons[r].count === 1 ? '' : 's'}</span></div>`).join('');
+
+  document.getElementById('staffedModal').classList.add('open');
+}
+
+function closeStaffedDetail() {
+  document.getElementById('staffedModal').classList.remove('open');
+}
+
 function closeBreakDetail() {
   document.getElementById('breakModal').classList.remove('open');
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeBreakDetail(); closeTalkDetail(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeBreakDetail(); closeTalkDetail(); closeStaffedDetail(); } });
 
 function escapeHTML(str) {
   return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1057,8 +1091,8 @@ function backfillMissingBreakAgents(breakSet, mainRows) {
 }
 
 function mergeByAgent(rows) {
-  const TALK = ['Total Talk Time in Interval', 'Manual Calls Talk Time', 'Total Service Time'];
-  const SESSION = ['Total Staffed Duration', 'Auto Call-On Duration', 'Auto Call-Off Duration', 'Total Break Duration', 'Total Idle Time'];
+  const TALK = ['Total Talk Time in Interval', 'Manual Calls Talk Time', 'Total Service Time', 'Total Ring Time', 'Total Preview Time', 'Total Customer Hold Duration', 'Total ACW Duration in Interval'];
+  const SESSION = ['Total Staffed Duration', 'Total Ready Duration', 'Auto Call-On Duration', 'Auto Call-Off Duration', 'Total Break Duration'];
   const groups = new Map();
   rows.forEach(r => {
     const key = ((r['User ID'] || r['User Name'] || '') + '|' + (r._date || '')).toLowerCase();
@@ -1079,6 +1113,7 @@ function mergeByAgent(rows) {
     TALK.forEach(f => { g[f] = secToDur(g._talk[f]); });
     g['Talk Time in Auto Dial'] = secToDur(Math.max(0, g._talk['Total Talk Time in Interval'] - g._talk['Manual Calls Talk Time']));
     SESSION.forEach(f => { g[f] = secToDur(g._session[f]); });
+    g['Total Idle Time'] = secToDur(Math.max(0, g._session['Total Ready Duration'] - g._talk['Total Service Time']));
     return g;
   });
 }
@@ -1143,7 +1178,7 @@ function renderTable() {
       <td>${r['User Name'] || '—'}</td>
       <td>${r._tl ? teamLeadName(r._tl) : '—'}</td>
       <td>${typeBadge(r._type)}</td>
-      <td class="dur-cell">${r['Total Staffed Duration'] || '00:00:00'}</td>
+      <td class="dur-cell">${r['Total Staffed Duration'] || '00:00:00'} <button class="info-btn" title="Staffed duration breakdown" onclick="openStaffedDetail(${i})">i</button></td>
       <td class="dur-cell">${r['Auto Call-On Duration'] || '00:00:00'}</td>
       <td class="dur-cell">${r['Auto Call-Off Duration'] || '00:00:00'}</td>
       <td class="dur-cell">${r['Total Talk Time in Interval'] || '00:00:00'} <button class="info-btn" title="Talk time by campaign" onclick="openTalkDetail(${i})">i</button></td>

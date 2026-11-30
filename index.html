@@ -611,6 +611,19 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="staffedModal" onclick="if (event.target === this) closeStaffedDetail()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 class="table-title" id="staffedModalTitle"></h2>
+          <span class="card-sub" id="staffedModalSub"></span>
+        </div>
+        <button class="modal-close" onclick="closeStaffedDetail()" aria-label="Close">&times;</button>
+      </div>
+      <div class="summary-cards" id="staffedModalCards"></div>
+    </div>
+  </div>
+
   <div class="empty-state" id="emptyState">
     <div class="spinner" id="loadingSpinner"></div>
     <svg id="emptyIcon" style="display:none" width="64" height="64" viewBox="0 0 24 24" fill="none"
