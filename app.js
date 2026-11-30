@@ -1395,35 +1395,74 @@ function setupDragDrop() {
   dropZone.addEventListener('click', openUploadModal);
 }
 
+function exportColumnGroups(exReasons, showDates) {
+  const groups = [
+    { label: '', keys: ['#', 'Campaign Name', 'Agent Name', 'Team Lead', 'Agent Type'] },
+    { label: 'STAFFED DURATION', keys: ['Total Staffed Duration', 'Total Ready Duration', 'Total Break Duration'] },
+    { label: 'READY BREAKDOWN', keys: ['Avg Service Time', 'Total Idle Time'] },
+    { label: 'SERVICE TIME BREAKDOWN', keys: ['Ring Time', 'Preview Time', 'Total Talk Time in Interval', 'Hold Time', 'ACW Time'] },
+    { label: 'CALL ACTIVITY', keys: ['Auto Call-On Duration', 'Auto Call-Off Duration', 'Manual Calls Talk Time', 'Talk Time in Auto Dial'] }
+  ];
+  if (exReasons.length) {
+    groups.push({ label: 'BREAK BREAKDOWN', keys: exReasons.flatMap(x => [`${x} Duration`, `${x} Count`]) });
+  }
+  if (showDates) groups.push({ label: '', keys: ['Date'] });
+  return groups;
+}
+
+function exportRowValues(r, exReasons) {
+  const ba = breakAgentFor(r['User ID']);
+  const reasonVals = exReasons.flatMap(x => [
+    ba && ba.reasons[x] ? secToDur(ba.reasons[x].secs) : '00:00:00',
+    ba && ba.reasons[x] ? ba.reasons[x].count : 0
+  ]);
+  return {
+    'Campaign Name': (r._campaigns || [r['Campaign Name'] || '']).join(', '),
+    'Agent Name': r['User Name'] || '',
+    'Team Lead': r._tl ? teamLeadName(r._tl) : '',
+    'Agent Type': r._type || '',
+    'Total Staffed Duration': r['Total Staffed Duration'] || '00:00:00',
+    'Total Ready Duration': r['Total Ready Duration'] || '00:00:00',
+    'Total Break Duration': r['Total Break Duration'] || '00:00:00',
+    'Avg Service Time': r['Total Service Time'] || '00:00:00',
+    'Total Idle Time': r['Total Idle Time'] || '00:00:00',
+    'Ring Time': r['Total Ring Time'] || '00:00:00',
+    'Preview Time': r['Total Preview Time'] || '00:00:00',
+    'Total Talk Time in Interval': r['Total Talk Time in Interval'] || '00:00:00',
+    'Hold Time': r['Total Customer Hold Duration'] || '00:00:00',
+    'ACW Time': r['Total ACW Duration in Interval'] || '00:00:00',
+    'Auto Call-On Duration': r['Auto Call-On Duration'] || '00:00:00',
+    'Auto Call-Off Duration': r['Auto Call-Off Duration'] || '00:00:00',
+    'Manual Calls Talk Time': r['Manual Calls Talk Time'] || '00:00:00',
+    'Talk Time in Auto Dial': r['Talk Time in Auto Dial'] || '00:00:00',
+    _reasonVals: reasonVals
+  };
+}
+
 function exportCSV() {
   if (state.filteredRows.length === 0) { showToast('No data to export'); return; }
   const showDates = !state.hasUserUploads && state.dates.length > 0;
-
-  const headers = ['#', 'Campaign Name', 'Agent Name', 'Team Lead', 'Agent Type', 'Total Staffed Duration', 'Auto Call-On Duration', 'Auto Call-Off Duration', 'Total Talk Time in Interval', 'Manual Calls Talk Time', 'Talk Time in Auto Dial', 'Total Idle Time', 'Avg Service Time', 'Total Break Duration'];
   const exReasons = (breakData() || { reasons: [] }).reasons;
-  exReasons.forEach(x => headers.push(`${x} Duration`, `${x} Count`));
-  if (showDates) headers.push('Date');
-  const csvRows = [headers.join(',')];
+  const groups = exportColumnGroups(exReasons, showDates);
+
+  const groupRow = groups.flatMap(g => [g.label, ...new Array(g.keys.length - 1).fill('')]);
+  const headerRow = groups.flatMap(g => g.keys);
+  const csvRows = [groupRow.join(','), headerRow.join(',')];
 
   state.filteredRows.forEach((r, i) => {
+    const v = exportRowValues(r, exReasons);
     const row = [
       i + 1,
-      `"${(r._campaigns || [r['Campaign Name'] || '']).join(', ')}"`,
-      `"${r['User Name'] || ''}"`,
-      `"${r._tl ? teamLeadName(r._tl) : ''}"`,
-      r._type,
-      r['Total Staffed Duration'] || '00:00:00',
-      r['Auto Call-On Duration'] || '00:00:00',
-      r['Auto Call-Off Duration'] || '00:00:00',
-      r['Total Talk Time in Interval'] || '00:00:00',
-      r['Manual Calls Talk Time'] || '00:00:00',
-      r['Talk Time in Auto Dial'] || '00:00:00',
-      r['Total Idle Time'] || '00:00:00',
-      r['Total Service Time'] || '00:00:00',
-      r['Total Break Duration'] || '00:00:00'
+      `"${v['Campaign Name']}"`,
+      `"${v['Agent Name']}"`,
+      `"${v['Team Lead']}"`,
+      v['Agent Type'],
+      v['Total Staffed Duration'], v['Total Ready Duration'], v['Total Break Duration'],
+      v['Avg Service Time'], v['Total Idle Time'],
+      v['Ring Time'], v['Preview Time'], v['Total Talk Time in Interval'], v['Hold Time'], v['ACW Time'],
+      v['Auto Call-On Duration'], v['Auto Call-Off Duration'], v['Manual Calls Talk Time'], v['Talk Time in Auto Dial'],
+      ...v._reasonVals
     ];
-    const ba = breakAgentFor(r['User ID']);
-    exReasons.forEach(x => row.push(ba && ba.reasons[x] ? secToDur(ba.reasons[x].secs) : '00:00:00', ba && ba.reasons[x] ? ba.reasons[x].count : 0));
     if (showDates) row.push(r._date || '');
     csvRows.push(row.join(','));
   });
@@ -1435,35 +1474,38 @@ function exportCSV() {
 function exportExcel() {
   if (state.filteredRows.length === 0) { showToast('No data to export'); return; }
   const showDates = !state.hasUserUploads && state.dates.length > 0;
-
-  const headers = ['#', 'Campaign Name', 'Agent Name', 'Team Lead', 'Agent Type', 'Total Staffed Duration', 'Auto Call-On Duration', 'Auto Call-Off Duration', 'Total Talk Time in Interval', 'Manual Calls Talk Time', 'Talk Time in Auto Dial', 'Total Idle Time', 'Avg Service Time', 'Total Break Duration'];
   const exReasons = (breakData() || { reasons: [] }).reasons;
-  exReasons.forEach(x => headers.push(`${x} Duration`, `${x} Count`));
-  if (showDates) headers.push('Date');
+  const groups = exportColumnGroups(exReasons, showDates);
 
   let html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">';
   html += '<head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Agent Report</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head>';
   html += '<body><table border="1">';
-  html += '<tr>' + headers.map(h => `<th style="background:#2563eb;color:#fff;font-weight:bold;padding:8px">${h}</th>`).join('') + '</tr>';
+  html += '<tr>' + groups.map(g => `<th colspan="${g.keys.length}" style="background:#1e40af;color:#fff;font-weight:bold;padding:6px;text-align:center">${g.label}</th>`).join('') + '</tr>';
+  html += '<tr>' + groups.flatMap(g => g.keys).map(h => `<th style="background:#2563eb;color:#fff;font-weight:bold;padding:8px">${h}</th>`).join('') + '</tr>';
 
   state.filteredRows.forEach((r, i) => {
+    const v = exportRowValues(r, exReasons);
     html += '<tr>';
     html += `<td>${i + 1}</td>`;
     html += `<td>${(r._campaigns || [r['Campaign Name'] || '']).map(escapeHTML).join('<br style="mso-data-placement:same-cell;">')}</td>`;
-    html += `<td>${r['User Name'] || ''}</td>`;
-    html += `<td>${r._tl ? teamLeadName(r._tl) : ''}</td>`;
-    html += `<td>${r._type}</td>`;
-    html += `<td>${r['Total Staffed Duration'] || '00:00:00'}</td>`;
-    html += `<td>${r['Auto Call-On Duration'] || '00:00:00'}</td>`;
-    html += `<td>${r['Auto Call-Off Duration'] || '00:00:00'}</td>`;
-    html += `<td>${r['Total Talk Time in Interval'] || '00:00:00'}</td>`;
-    html += `<td>${r['Manual Calls Talk Time'] || '00:00:00'}</td>`;
-    html += `<td>${r['Talk Time in Auto Dial'] || '00:00:00'}</td>`;
-    html += `<td>${r['Total Idle Time'] || '00:00:00'}</td>`;
-    html += `<td>${r['Total Service Time'] || '00:00:00'}</td>`;
-    html += `<td>${r['Total Break Duration'] || '00:00:00'}</td>`;
-    const ba = breakAgentFor(r['User ID']);
-    exReasons.forEach(x => { html += `<td>${ba && ba.reasons[x] ? secToDur(ba.reasons[x].secs) : '00:00:00'}</td><td>${ba && ba.reasons[x] ? ba.reasons[x].count : 0}</td>`; });
+    html += `<td>${escapeHTML(v['Agent Name'])}</td>`;
+    html += `<td>${escapeHTML(v['Team Lead'])}</td>`;
+    html += `<td>${v['Agent Type']}</td>`;
+    html += `<td>${v['Total Staffed Duration']}</td>`;
+    html += `<td>${v['Total Ready Duration']}</td>`;
+    html += `<td>${v['Total Break Duration']}</td>`;
+    html += `<td>${v['Avg Service Time']}</td>`;
+    html += `<td>${v['Total Idle Time']}</td>`;
+    html += `<td>${v['Ring Time']}</td>`;
+    html += `<td>${v['Preview Time']}</td>`;
+    html += `<td>${v['Total Talk Time in Interval']}</td>`;
+    html += `<td>${v['Hold Time']}</td>`;
+    html += `<td>${v['ACW Time']}</td>`;
+    html += `<td>${v['Auto Call-On Duration']}</td>`;
+    html += `<td>${v['Auto Call-Off Duration']}</td>`;
+    html += `<td>${v['Manual Calls Talk Time']}</td>`;
+    html += `<td>${v['Talk Time in Auto Dial']}</td>`;
+    v._reasonVals.forEach(x => { html += `<td>${x}</td>`; });
     if (showDates) html += `<td>${r._date || ''}</td>`;
     html += '</tr>';
   });
