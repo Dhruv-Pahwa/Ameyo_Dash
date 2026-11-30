@@ -539,7 +539,8 @@ body {
 }
 
 .table-scroll {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: calc(100vh - 140px);
 }
 
 table {
@@ -568,6 +569,10 @@ th {
   line-height: 1.35;
   vertical-align: bottom;
   user-select: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f8fafc;
 }
 
 .th-sortable {
@@ -1014,6 +1019,7 @@ tr.row-date td { background: #f1f5f9; color: var(--text-primary); font-weight: 7
 [data-theme="dark"] .card:hover { border-color: #3a3a3a; }
 [data-theme="dark"] .drop-zone { border-color: #3a3a3a; }
 [data-theme="dark"] thead { background: #0a0a0a; }
+[data-theme="dark"] th { background: #0a0a0a; }
 [data-theme="dark"] td { border-bottom-color: #222222; }
 [data-theme="dark"] tbody tr:hover,
 [data-theme="dark"] tbody tr:nth-child(even):hover { background: #1e1e1e; }
