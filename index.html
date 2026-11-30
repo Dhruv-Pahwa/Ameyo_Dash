@@ -167,8 +167,13 @@
         </svg>
         SEARCH EMPLOYEE
       </label>
-      <input type="text" id="searchEmployee" class="filter-input" placeholder="Filter by employee name..."
-        oninput="applyFilters()" />
+      <div class="tag-input" id="employeeTagInput" onclick="document.getElementById('employeeTagText').focus()">
+        <div class="tag-chips" id="employeeChips"></div>
+        <input type="text" id="employeeTagText" class="tag-text-input" placeholder="Type a name…" autocomplete="off"
+          oninput="onEmployeeTagInput(this.value)" onkeydown="onEmployeeTagKeydown(event)"
+          onfocus="onEmployeeTagInput(this.value)" />
+        <div class="tag-suggestions" id="employeeSuggestions"></div>
+      </div>
     </div>
   </div>
 

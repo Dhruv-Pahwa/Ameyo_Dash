@@ -10,6 +10,8 @@ const state = {
   selectedCampaigns: new Set(),
   dates: [],
   selectedDates: new Set(),
+  employees: [],
+  selectedEmployees: new Set(),
   sortCol: null,
   sortDir: 'asc',
   hasUserUploads: false,
@@ -41,8 +43,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     const cms = document.getElementById('campaignMultiselect');
     const dms = document.getElementById('dateMultiselect');
+    const ems = document.getElementById('employeeTagInput');
     if (cms && !cms.contains(e.target)) closeCampaignMultiselect();
     if (dms && !dms.contains(e.target)) closeDateMultiselect();
+    if (ems && !ems.contains(e.target)) closeEmployeeSuggestions();
     closeLeadMultis(e.target.closest('.lead-multi'));
   });
 });
@@ -729,18 +733,23 @@ function mergeAndRender() {
 
   const campaignSet = new Set();
   const dateSet = new Set();
+  const employeeSet = new Set();
   state.allRows.forEach(r => {
     if (r['Campaign Name']) campaignSet.add(r['Campaign Name']);
     if (r._date) dateSet.add(r._date);
+    if (r['User Name']) employeeSet.add(r['User Name']);
   });
   state.campaigns = [...campaignSet].sort();
   state.dates = [...dateSet].sort((a, b) => extractDayNumber(a) - extractDayNumber(b));
+  state.employees = [...employeeSet].sort();
 
   state.selectedCampaigns = new Set(state.campaigns);
   state.selectedDates = new Set(state.dates);
+  state.selectedEmployees = new Set([...state.selectedEmployees].filter(n => employeeSet.has(n)));
 
   populateCampaignMultiselect();
   populateDateMultiselect();
+  renderEmployeeChips();
   updateDateVisibility();
   populateLeadMulti('main', state.allRows.map(r => r._tl));
 
@@ -901,8 +910,107 @@ function updateDateToggleText() {
   else el.textContent = `${selected} of ${total} Dates`;
 }
 
+function renderEmployeeChips() {
+  const container = document.getElementById('employeeChips');
+  container.innerHTML = '';
+  [...state.selectedEmployees].sort().forEach(name => {
+    const chip = document.createElement('span');
+    chip.className = 'tag-chip';
+    const label = document.createElement('span');
+    label.textContent = name;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = '×';
+    btn.setAttribute('aria-label', `Remove ${name}`);
+    btn.addEventListener('click', e => { e.stopPropagation(); removeEmployeeChip(name); });
+    chip.appendChild(label);
+    chip.appendChild(btn);
+    container.appendChild(chip);
+  });
+}
+
+function onEmployeeTagInput(query) {
+  const q = query.toLowerCase().trim();
+  const box = document.getElementById('employeeSuggestions');
+  const matches = state.employees
+    .filter(name => !state.selectedEmployees.has(name) && (!q || name.toLowerCase().includes(q)))
+    .slice(0, 50);
+
+  box.innerHTML = '';
+  if (!matches.length) {
+    box.innerHTML = `<div class="tag-suggestion-empty">No matching employees</div>`;
+  } else {
+    matches.forEach((name, i) => {
+      const item = document.createElement('div');
+      item.className = 'tag-suggestion-item' + (i === 0 ? ' active' : '');
+      item.textContent = name;
+      item.addEventListener('click', () => selectEmployeeSuggestion(name));
+      box.appendChild(item);
+    });
+  }
+  box.classList.add('open');
+}
+
+function onEmployeeTagKeydown(event) {
+  const box = document.getElementById('employeeSuggestions');
+  const input = event.target;
+
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    const active = box.querySelector('.tag-suggestion-item.active') || box.querySelector('.tag-suggestion-item');
+    if (active) selectEmployeeSuggestion(active.textContent);
+    return;
+  }
+  if (event.key === 'Backspace' && !input.value && state.selectedEmployees.size) {
+    const last = [...state.selectedEmployees].pop();
+    removeEmployeeChip(last);
+    return;
+  }
+  if (event.key === 'Escape') {
+    closeEmployeeSuggestions();
+    return;
+  }
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    const items = [...box.querySelectorAll('.tag-suggestion-item')];
+    if (!items.length) return;
+    const curIdx = items.findIndex(i => i.classList.contains('active'));
+    const nextIdx = event.key === 'ArrowDown'
+      ? Math.min(items.length - 1, curIdx + 1)
+      : Math.max(0, curIdx - 1);
+    items.forEach(i => i.classList.remove('active'));
+    items[nextIdx].classList.add('active');
+    items[nextIdx].scrollIntoView({ block: 'nearest' });
+  }
+}
+
+function selectEmployeeSuggestion(name) {
+  state.selectedEmployees.add(name);
+  const input = document.getElementById('employeeTagText');
+  input.value = '';
+  renderEmployeeChips();
+  onEmployeeTagInput('');
+  input.focus();
+  applyFilters();
+}
+
+function removeEmployeeChip(name) {
+  state.selectedEmployees.delete(name);
+  renderEmployeeChips();
+  applyFilters();
+}
+
+function closeEmployeeSuggestions() {
+  const box = document.getElementById('employeeSuggestions');
+  if (box) box.classList.remove('open');
+}
+
+function employeePasses(name) {
+  if (state.selectedEmployees.size === 0) return true;
+  return !!name && state.selectedEmployees.has(name);
+}
+
 function applyFilters() {
-  const search = document.getElementById('searchEmployee').value.toLowerCase().trim();
   const showDates = !state.hasUserUploads && state.dates.length > 0;
 
   const matched = state.allRows.filter(r => {
@@ -914,7 +1022,7 @@ function applyFilters() {
     }
     if (!leadPasses('main', r._tl)) return false;
     if (state.agentType.main && typeKey(r._type) !== state.agentType.main) return false;
-    if (search && !(r['User Name'] || '').toLowerCase().includes(search)) return false;
+    if (!employeePasses(r['User Name'])) return false;
     return true;
   });
 

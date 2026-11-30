@@ -124,8 +124,7 @@ function trendFilter(r) {
   if (!allCampaigns && !state.selectedCampaigns.has(r['Campaign Name'])) return false;
   if (!leadPasses('main', r._tl)) return false;
   if (state.agentType.main && typeKey(r._type) !== state.agentType.main) return false;
-  const search = document.getElementById('searchEmployee').value.toLowerCase().trim();
-  if (search && !(r['User Name'] || '').toLowerCase().includes(search)) return false;
+  if (!employeePasses(r['User Name'])) return false;
   return true;
 }
 
