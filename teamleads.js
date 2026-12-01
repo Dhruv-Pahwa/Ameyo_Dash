@@ -413,7 +413,6 @@ function teamLeadName(email) {
   return local.split(/[._]+/).filter(Boolean)
     .map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ') || email;
 }
-
 const AGENT_TYPE_RAW = `
 akhilesh.singh@ambak.com	Direct
 aman.kumar1@ambak.com	Direct
