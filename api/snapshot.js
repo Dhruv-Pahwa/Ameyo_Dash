@@ -1,5 +1,5 @@
-const PROD_URL = 'https://docs.google.com/spreadsheets/d/1ZU0r6Mr0WVz-AD65Jn3uPHsnnCO9ssDepIupeFmOwsA/export?format=csv';
-const BREAK_URL = 'https://docs.google.com/spreadsheets/d/17ortJZIjY3O08iVyW_nryiiOQlo6K0ielPSpL1oKtf8/export?format=csv';
+const PROD_URL = 'https://docs.google.com/spreadsheets/d/1tD5wSbSOtfRfs1zjAQCCrHuXodC9xHDxJnBfc4krRTs/export?format=csv';
+const BREAK_URL = 'https://docs.google.com/spreadsheets/d/1bDAIaOj2aH1L2lAfe2idxXxYN9j_EKKhfdJJylCx-dg/export?format=csv';
 const DEFAULT_REPO = 'Dhruv-Pahwa/Ameyo_Dash';
 const HISTORY_DIR = 'history';
 const FIRST_DAY = '2026-11-06';
