@@ -84,7 +84,7 @@ deepak.thakur@ambak.com	naveen@ambak.com
 deepak.sharma1@ambak.com	ajay.kumar1@ambak.com
 pankaj.jha@ambak.com	tech@ambak.com
 ridhi.1@ambak.com	sanchit.sisodiya@ambak.com
-ritika.kumari@ambak.com	sanchit.sisodiya@ambak.com
+ritika.kumari@ambak.com	manoj.mittal@ambak.com
 shambhunath.gupta@ambak.com	danish.khan@ambak.com
 abhaya.srivastava@ambak.com	ashish@ambak.com
 vipul.kumar1@ambak.com	ajit.kumar@ambak.com
@@ -105,7 +105,7 @@ yash.grover@ambak.com	extcallingagent1@ambak.com
 prachi.sharma@ambak.com	shambhunath.gupta@ambak.com
 anita.shinde@ambak.com	ashad.pirzade@ambak.com
 sanneboina.mahesh@ambak.com	syed.adil@ambak.com
-akhilesh.singh@ambak.com	sanchit.sisodiya@ambak.com
+akhilesh.singh@ambak.com	manoj.mittal@ambak.com
 vinod.singh@ambak.com	aditya.naulakha@ambak.com
 loganathan.g@ambak.com	syed.adil@ambak.com
 swati.1@ambak.co	lakshay.singh@ambak.com
@@ -197,7 +197,7 @@ extcallingagent6@ambak.com	rishabh@ambak.com
 extcallingagent7@ambak.com	rishabh@ambak.com
 nitin.nautiyal@ambak.com	tech@ambak.com
 prince.sharma@ambak.com	sanchit.sisodiya@ambak.com
-gaurav.sain@ambak.com	sanchit.sisodiya@ambak.com
+gaurav.sain@ambak.com	manoj.mittal@ambak.com
 sanket.bhosale@ambak.com	kamlesh.yadav@ambak.com
 hitesh.deka@ambak.com	ankit@ambak.com
 shubham.rathor@ambak.com	lukman.qureshi@ambak.com
@@ -223,7 +223,7 @@ jayesh.chudasama@ambak.com	faisal.shaikh@ambak.com
 priya.bisht@ambak.com	anshul.kumar@ambak.com
 Himank.Kumar1@ambak.com	ankit@ambak.com
 saranya.naidu@ambak.com	anita.shinde1@ambak.com
-rashid.ali@ambak.com	sanchit.sisodiya@ambak.com
+rashid.ali@ambak.com	manoj.mittal@ambak.com
 akash.singh@ambak.com	ajay.kumar1@ambak.com
 nitin.bittal@ambak.com	vikas@ambak.com
 ganesh.chormale@ambak.com	kamlesh.yadav@ambak.com
@@ -239,10 +239,10 @@ Nistha.Johar1@ambak.com	rishabh@ambak.com
 kohinoor.choudhary@ambak.com	dhiren.dogra@ambak.com
 deepak.thakur1@ambak.com	gourav.aggarwal@ambak.com
 yash.sharma@ambak.com	ajay.kumar1@ambak.com
-ravindra.sah@ambak.com	sanchit.sisodiya@ambak.com
+ravindra.sah@ambak.com	manoj.mittal@ambak.com
 piyush.gijare@ambak.com	kamlesh.yadav@ambak.com
 shivam.sharma@ambak.com	sanchit.sisodiya@ambak.com
-komal.garg@ambak.com	sanchit.sisodiya@ambak.com
+komal.garg@ambak.com	manoj.mittal@ambak.com
 nikita.jadhav@ambak.com	anita.shinde1@ambak.com
 jharna.mandal@ambak.com	kamlesh.yadav@ambak.com
 dhananjay.lonare@ambak.com	lukman.qureshi@ambak.com
@@ -256,7 +256,7 @@ rakesh.mamidala@ambak.com	ashad.pirzade@ambak.com
 syed.adil@ambak.com	devadyuti.nag@ambak.com
 md.faiyaz@ambak.com	sanchit.sisodiya@ambak.com
 lokesh.yadav@ambak.com	sanchit.sisodiya@ambak.com
-sonu.dayma@ambak.com	sanchit.sisodiya@ambak.com
+sonu.dayma@ambak.com	manoj.mittal@ambak.com
 aradhya.rai@ambak.com	rishabh@ambak.com
 neha.bisht@ambak.com	aditya.jaiswal@ambak.com
 uttam.tiwari@ambak.com	sanchit.sisodiya@ambak.com
@@ -330,9 +330,9 @@ vivek.kumar@ambak.com	abhishek.kashyap@ambak.com
 akash.singh1@ambak.com	ajay.kumar1@ambak.com
 karishma.yadav@ambak.com	lukman.qureshi@ambak.com
 madhu.yadav@ambak.com	sanchit.sisodiya@ambak.com
-rishabh.gangwar@ambak.com	puneet.ranjan@ambak.com
+rishabh.gangwar@ambak.com	manoj.mittal@ambak.com
 deva.1@ambak.com	sanchit.sisodiya@ambak.com
-kamlesh.yadav1@ambak.com	sanchit.sisodiya@ambak.com
+kamlesh.yadav1@ambak.com	manoj.mittal@ambak.com
 spandana.s@ambak.com	syed.adil@ambak.com
 divya.1@ambak.com	jayant.kushwah@ambak.com
 sameer.koli@ambak.com	lukman.qureshi@ambak.com
@@ -341,7 +341,7 @@ Amol.patil@ambak.com	faisal.shaikh@ambak.com
 Sumit.matukade@ambak.com	ashad.pirzade@ambak.com
 manoj.mittal@ambak.com	puneet.ranjan@ambak.com
 annu.singh@ambak.com	ashad.pirzade@ambak.com
-avinash.singh2@ambak.com	puneet.ranjan@ambak.com
+avinash.singh2@ambak.com	manoj.mittal@ambak.com
 mukesh.yadav@ambak.com	sanchit.sisodiya@ambak.com
 aman.kumar1@ambak.com	manoj.mittal@ambak.com
 chirag.1@ambak.com	manoj.mittal@ambak.com
@@ -350,12 +350,12 @@ manish.kumar1@ambak.com	sanchit.sisodiya@ambak.com
 jitender.1@ambak.com	sanchit.sisodiya@ambak.com
 anshul.kumar1@ambak.com	anshul.kumar@ambak.com
 shalu.kumari@ambak.com	sanchit.sisodiya@ambak.com
-lucky.1@ambak.com	puneet.ranjan@ambak.com
+lucky.1@ambak.com	manoj.mittal@ambak.com
 ashish.sharma3@ambak.com	sanchit.sisodiya@ambak.com
 arti.gupta1@ambak.com	rajput.hiteshsinh@ambak.com
 devendra.singh@ambak.com	aman.ranjan@ambak.com
-ankush.mittal@ambak.com	puneet.ranjan@ambak.com
-abhishek.kumar1@ambak.com	puneet.ranjan@ambak.com
+ankush.mittal@ambak.com	manoj.mittal@ambak.com
+abhishek.kumar1@ambak.com	manoj.mittal@ambak.com
 shalu.kumari1@ambak.com	jayant.kushwah@ambak.com
 archie.verma@ambak.com	jayant.kushwah@ambak.com
 shraddha.pawar@ambak.com	ashad.pirzade@ambak.com
@@ -366,22 +366,22 @@ vishal.solanki@ambak.com	pankaj.jha@ambak.com
 khushi.pathak@ambak.com	khushboo.1@ambak.com
 anas.siddiqui@ambak.com	syed.adil@ambak.com
 rohit.gowalkar@ambak.com	ashad.pirzade@ambak.com
-megha.kumari@ambak.com	sanchit.sisodiya@ambak.com
+megha.kumari@ambak.com	manoj.mittal@ambak.com
 rohit.chandel@ambak.com	sanchit.sisodiya@ambak.com
-pooja.rani1@ambak.com	sanchit.sisodiya@ambak.com
+pooja.rani1@ambak.com	manoj.mittal@ambak.com
 neha.3@ambak.com	manoj.mittal@ambak.com
 kishore.p@ambak.com	syed.adil@ambak.com
 jellavath.indu@ambak.com	syed.adil@ambak.com
 Megha.Jain1@ambak.com	anshul.kumar@ambak.com
-rishabh.jain@ambak.com	sanchit.sisodiya@ambak.com
-siddharth.tyagi1@ambak.com	sanchit.sisodiya@ambak.com
-tanya.singh@ambak.com	sanchit.sisodiya@ambak.com
+rishabh.jain@ambak.com	manoj.mittal@ambak.com
+siddharth.tyagi1@ambak.com	manoj.mittal@ambak.com
+tanya.singh@ambak.com	manoj.mittal@ambak.com
 zakira.shaikh@ambak.com	ashad.pirzade@ambak.com
 prachi.bhanushali@ambak.com	ashad.pirzade@ambak.com
 anchal.tripathi@ambak.com	ajay.singh@ambak.com
 anurag.chauhan@ambak.com	anshul.kumar@ambak.com
-kunal.1@ambak.com	puneet.ranjan@ambak.com
-jatin.sahu@ambak.com	sanchit.sisodiya@ambak.com
+kunal.1@ambak.com	manoj.mittal@ambak.com
+jatin.sahu@ambak.com	manoj.mittal@ambak.com
 priti.aswal@ambak.com	sunny.bari@ambak.com
 shradha.1@ambak.com	sunny.bari@ambak.com
 shruti.karmakar@ambak.com	sunny.bari@ambak.com
@@ -399,7 +399,8 @@ ramesh.1@ambak.com	sanchit.sisodiya@ambak.com
 pramod.jagadev@ambak.com	devadyuti.nag@ambak.com
 khushi.singh@ambak.com	devadyuti.nag@ambak.com
 pritam.barik@ambak.com	devadyuti.nag@ambak.com
-monalisa@ambak.com	sanchit.sisodiya@ambak.com
+rohit.kolhe@ambak.com	lukman.qureshi@ambak.com
+Ashwini.chavan@ambak.com	lukman.qureshi@ambak.com
 `;
 
 const TEAM_LEAD_BY_USER = {};
