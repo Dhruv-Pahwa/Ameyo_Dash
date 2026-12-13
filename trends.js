@@ -1,5 +1,5 @@
 const HISTORY_DIR = 'history';
-const HISTORY_MAX_DAYS = 30;
+const HISTORY_CONCURRENCY = 6;
 
 const trendState = { status: 'idle', error: '', days: [], preset: 15, from: null, to: null, agents: new Map(), agentDates: [] };
 
@@ -50,6 +50,18 @@ function mean(vals) {
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 }
 
+async function mapLimit(items, limit, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await fn(items[i]);
+    }
+  }));
+  return out;
+}
+
 async function loadHistory() {
   if (trendState.status === 'loading') return;
   trendState.status = 'loading';
@@ -57,8 +69,8 @@ async function loadHistory() {
     const resp = await fetchWithTimeout(`${HISTORY_DIR}/index.json?t=${Date.now()}`);
     if (!resp.ok) throw new Error('No history yet');
     const idx = await resp.json();
-    const dates = (idx.dates || []).slice().sort().slice(-HISTORY_MAX_DAYS);
-    const days = await Promise.all(dates.map(loadHistoryDay));
+    const dates = (idx.dates || []).slice().sort();
+    const days = await mapLimit(dates, HISTORY_CONCURRENCY, loadHistoryDay);
     trendState.days = days.filter(Boolean);
     trendState.status = 'ready';
     setTrendPreset(15, true);
@@ -75,16 +87,20 @@ async function loadHistory() {
 
 async function loadHistoryDay(date) {
   try {
-    const resp = await fetchWithTimeout(`${HISTORY_DIR}/${date}.csv`);
+    const [resp, b] = await Promise.all([
+      fetchWithTimeout(`${HISTORY_DIR}/${date}.csv`, 'no-cache'),
+      fetchWithTimeout(`${HISTORY_DIR}/${date}-breaks.csv`, 'no-cache').catch(() => null)
+    ]);
     if (!resp.ok) return null;
     const rows = extractAgentRows(await resp.text()).map(r => ({
       ...r, _date: date, _tl: leadEmailFor(r['User ID']), _type: agentTypeFor(r['User ID'])
     }));
     let breaks = null;
-    try {
-      const b = await fetchWithTimeout(`${HISTORY_DIR}/${date}-breaks.csv`);
-      if (b.ok) breaks = summarizeBreaks(parseCSV(await b.text()).rows);
-    } catch (e) { }
+    if (b && b.ok) {
+      try {
+        breaks = summarizeBreaks(parseCSV(await b.text()).rows);
+      } catch (e) { }
+    }
     return { date, rows, breaks };
   } catch (e) {
     return null;
@@ -158,7 +174,7 @@ function setTrendPreset(n, quiet) {
   const d = trendState.days;
   if (!d.length) return;
   trendState.to = d[d.length - 1].date;
-  trendState.from = d[Math.max(0, d.length - n)].date;
+  trendState.from = n > 0 ? d[Math.max(0, d.length - n)].date : d[0].date;
   if (!quiet) applyFilters();
 }
 

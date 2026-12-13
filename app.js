@@ -58,10 +58,10 @@ async function loadBundledFiles() {
   setInterval(refreshSheet, SHEET_REFRESH_MS);
 }
 
-function fetchWithTimeout(url) {
+function fetchWithTimeout(url, cache = 'no-store') {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 15000);
-  return fetch(url, { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(timer));
+  return fetch(url, { cache, signal: ctrl.signal }).finally(() => clearTimeout(timer));
 }
 
 async function loadSheet() {
